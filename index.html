@@ -1,0 +1,530 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Herald Mendoza - Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style id="app-style">
+    :root {
+      --dark-blue: #0a1a2a;
+      --light-blue: #57c7ff;
+      --medium-blue: #1e3a5f;
+      --text-light: #ffffff;
+      --text-gray: #cccccc;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Poppins', 'Roboto', sans-serif;
+      background-color: var(--dark-blue);
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+    
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background-color: var(--dark-blue);
+      text-align: center;
+      padding: 2rem;
+    }
+    
+    .hero h1 {
+      font-size: 4rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      letter-spacing: 1px;
+    }
+    
+    .hero h2 {
+      font-size: 1.8rem;
+      font-weight: 400;
+      margin-bottom: 2rem;
+      color: var(--text-gray);
+    }
+    
+    .explore-btn {
+      background-color: transparent;
+      color: var(--text-light);
+      border: 2px solid var(--light-blue);
+      padding: 0.8rem 1.6rem;
+      font-size: 1.1rem;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .explore-btn:hover {
+      background-color: var(--light-blue);
+      color: var(--dark-blue);
+      transform: translateY(-3px);
+      box-shadow: 0 0 15px var(--light-blue);
+    }
+    
+    /* Content Sections */
+    .section-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+    
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 3rem;
+      position: relative;
+      color: var(--text-light);
+    }
+    
+    .section-title::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 50px;
+      height: 3px;
+      background-color: var(--light-blue);
+    }
+    
+    /* About Section */
+    .about-content {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      margin: 2rem 0;
+    }
+    
+    .about-image {
+      flex: 1;
+      text-align: center;
+    }
+    
+    .profile-img {
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--light-blue);
+      box-shadow: 0 0 15px rgba(87, 199, 255, 0.3);
+    }
+    
+    .about-text {
+      flex: 2;
+      text-align: justify;
+    }
+    
+    /* Section Wrapper & Cards */
+    .section-wrapper {
+      border-radius: 10px;
+      padding: 1.5rem;
+      background-color: rgba(30, 58, 95, 0.3);
+      transition: all 0.3s ease;
+    }
+    
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    
+    .card {
+      background-color: var(--medium-blue);
+      border-radius: 8px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+    
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 20px var(--light-blue);
+    }
+    
+    .card-icon {
+      font-size: 2.5rem;
+      color: var(--light-blue);
+      margin-bottom: 1rem;
+    }
+    
+    .card-title {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+    
+    .card-text {
+      font-size: 0.9rem;
+      color: var(--text-gray);
+    }
+    
+    /* Contact Section */
+    .contact {
+      text-align: center;
+      padding: 4rem 2rem;
+      background-color: rgba(30, 58, 95, 0.5);
+    }
+    
+    .contact-title {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+    }
+    
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .contact-icon {
+      font-size: 1.8rem;
+      color: var(--light-blue);
+      margin-bottom: 0.5rem;
+      transition: transform 0.3s ease;
+    }
+    
+    .contact-icon:hover {
+      transform: scale(1.2);
+    }
+    
+    .contact-text {
+      font-size: 0.9rem;
+    }
+    
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      background-color: rgba(10, 26, 42, 0.8);
+      color: var(--text-gray);
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 900px) {
+      .about-content {
+        flex-direction: column;
+      }
+      
+      .about-image, .about-text {
+        flex: 1;
+        width: 100%;
+      }
+      
+      .profile-img {
+        width: 250px;
+        height: 250px;
+      }
+      
+      .card-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      }
+    }
+    
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      .hero h2 {
+        font-size: 1.2rem;
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+      
+      .profile-img {
+        width: 200px;
+        height: 200px;
+      }
+      
+      .contact-links {
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+    }
+    
+    /* Scrollbar styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: var(--dark-blue);
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: var(--medium-blue);
+      border-radius: 10px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--light-blue);
+    }
+    
+    /* Smooth Scrolling */
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body>
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <h1>Herald Mendoza</h1>
+    <h2>Computer Science Student</h2>
+    <button class="explore-btn" id="explore-btn">Explore my portfolio</button>
+  </section>
+
+  <!-- About Me Section -->
+  <section class="section-container" id="about">
+    <h2 class="section-title">About Me</h2>
+    <div class="section-wrapper">
+      <div class="about-content">
+        <div class="about-image">
+          <img src="https://app.magicloops.dev/storage/v1/object/public/chat-images/03ea4f3d-c0db-48e7-b7b4-82883f45945e/7cd6b71d-996b-4953-80e4-a8ae0f76bd0c/dd78bd55-0de5-4502-95ad-8a2e14ca542a.jpg" alt="Herald Mendoza" class="profile-img">
+        </div>
+        <div class="about-text">
+          <p>Hi, I'm Herald Mendoza, 2nd-year computer science student at Norzagaray College. I'm a tech enthusiast with a passion for quality assurance and project management. I enjoy finding bugs, breaking code, and making sure products meet the highest standards. When I'm not testing or managing projects, I'm probably learning new tech or exploring ways to improve my skills.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- My Goals Section -->
+  <section class="section-container" id="goals">
+    <h2 class="section-title">My Goals</h2>
+    <div class="section-wrapper">
+      <div class="card-grid">
+        <div class="card">
+          <i class="fa-solid fa-bullseye card-icon"></i>
+          <h3 class="card-title">QA Engineer & Project Leader</h3>
+          <p class="card-text">To become a skilled QA engineer and project leader in the tech industry</p>
+        </div>
+        <div class="card">
+          <i class="fa-solid fa-lightbulb card-icon"></i>
+          <h3 class="card-title">Innovative Contributions</h3>
+          <p class="card-text">To contribute to innovative projects and products that make a difference</p>
+        </div>
+        <div class="card">
+          <i class="fa-solid fa-graduation-cap card-icon"></i>
+          <h3 class="card-title">Continuous Learning</h3>
+          <p class="card-text">To continuously learn and grow in the tech industry</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section class="section-container" id="skills">
+    <h2 class="section-title">Skills</h2>
+    
+    <!-- Technical Skills -->
+    <h3 class="text-xl text-center mb-4 text-gray-300">Technical Skills</h3>
+    <div class="section-wrapper mb-8">
+      <div class="card-grid">
+        <div class="card">
+          <i class="fa-solid fa-code card-icon"></i>
+          <h3 class="card-title">Python</h3>
+          <p class="card-text">Programming language</p>
+        </div>
+        <div class="card">
+          <i class="fa-solid fa-laptop-code card-icon"></i>
+          <h3 class="card-title">VB.NET</h3>
+          <p class="card-text">Programming language</p>
+        </div>
+        <div class="card">
+          <i class="fa-solid fa-database card-icon"></i>
+          <h3 class="card-title">MySQL</h3>
+          <p class="card-text">Database management</p>
+        </div>
+        <div class="card">
+          <i class="fa-brands fa-windows card-icon"></i>
+          <h3 class="card-title">Windows</h3>
+          <p class="card-text">Operating system</p>
+        </div>
+        <div class="card">
+          <i class="fa-brands fa-github card-icon"></i>
+          <h3 class="card-title">GitHub</h3>
+          <p class="card-text">Version control</p>
+        </div>
+        <div class="card">
+          <i class="fa-solid fa-diagram-project card-icon"></i>
+          <h3 class="card-title">Agile</h3>
+          <p class="card-text">Methodology</p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Soft Skills -->
+    <h3 class="text-xl text-center mb-4 text-gray-300">Soft Skills</h3>
+    <div class="section-wrapper">
+      <div class="card-grid">
+        <div class="card">
+          <i class="fa-solid fa-puzzle-piece card-icon"></i>
+          <h3 class="card-title">Problem-solving</h3>
+        </div>
+        <div class="card">
+          <i class="fa-solid fa-users card-icon"></i>
+          <h3 class="card-title">Team Collaboration</h3>
+        </div>
+        <div class="card">
+          <i class="fa-solid fa-comments card-icon"></i>
+          <h3 class="card-title">Communication</h3>
+        </div>
+        <div class="card">
+          <i class="fa-solid fa-clock card-icon"></i>
+          <h3 class="card-title">Time Management</h3>
+        </div>
+        <div class="card">
+          <i class="fa-solid fa-arrows-spin card-icon"></i>
+          <h3 class="card-title">Adaptability</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section class="section-container" id="projects">
+    <h2 class="section-title">Projects</h2>
+    <div class="section-wrapper">
+      <div class="card-grid">
+        <div class="card">
+          <i class="fa-solid fa-utensils card-icon"></i>
+          <h3 class="card-title">Mang Inasar Ordering System</h3>
+          <p class="card-text">Technical Writer</p>
+        </div>
+        <div class="card">
+          <i class="fa-solid fa-truck-fast card-icon"></i>
+          <h3 class="card-title">Sio Delivery Ordering System</h3>
+          <p class="card-text">Front-end, Quality Assurance</p>
+        </div>
+        <div class="card">
+          <i class="fa-solid fa-basket-shopping card-icon"></i>
+          <h3 class="card-title">HRYB Ordering System</h3>
+          <p class="card-text">Quality Assurance</p>
+        </div>
+        <div class="card">
+          <i class="fa-solid fa-school card-icon"></i>
+          <h3 class="card-title">School Hub Ordering System</h3>
+          <p class="card-text">Quality Assurance</p>
+        </div>
+        <div class="card">
+          <i class="fa-solid fa-book card-icon"></i>
+          <h3 class="card-title">Library Management System</h3>
+          <p class="card-text">Project Manager</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hobbies Section -->
+  <section class="section-container" id="hobbies">
+    <h2 class="section-title">Hobbies</h2>
+    <div class="section-wrapper">
+      <div class="card-grid">
+        <div class="card">
+          <i class="fa-solid fa-microphone card-icon"></i>
+          <h3 class="card-title">Singing</h3>
+          <p class="card-text">Expressing myself through music</p>
+        </div>
+        <div class="card">
+          <i class="fa-solid fa-comment-dots card-icon"></i>
+          <h3 class="card-title">Fliptop Lyricism</h3>
+          <p class="card-text">Enjoying the art of battle rap</p>
+        </div>
+        <div class="card">
+          <i class="fa-solid fa-gamepad card-icon"></i>
+          <h3 class="card-title">Online Games</h3>
+          <p class="card-text">Gaming in my free time</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact" id="contact">
+    <h2 class="contact-title">Contact Me</h2>
+    <div class="contact-links">
+      <div class="contact-item">
+        <a href="javascript:void(0)" aria-label="Instagram">
+          <i class="fa-brands fa-instagram contact-icon"></i>
+        </a>
+        <p class="contact-text">@oreo_chscake</p>
+      </div>
+      <div class="contact-item">
+        <a href="javascript:void(0)" aria-label="Facebook">
+          <i class="fa-brands fa-facebook contact-icon"></i>
+        </a>
+        <p class="contact-text">Herald Mendoza</p>
+      </div>
+      <div class="contact-item">
+        <a href="javascript:void(0)" aria-label="Email">
+          <i class="fa-solid fa-envelope contact-icon"></i>
+        </a>
+        <p class="contact-text">heraldflorentino17@gmail.com</p>
+      </div>
+      <div class="contact-item">
+        <a href="javascript:void(0)" aria-label="Phone">
+          <i class="fa-solid fa-phone contact-icon"></i>
+        </a>
+        <p class="contact-text">09706312764</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 Herald Mendoza. All rights reserved.</p>
+  </footer>
+
+  <script id="app-script">
+    // Smooth scrolling for "Explore my portfolio" button
+    document.getElementById('explore-btn').addEventListener('click', function() {
+      document.getElementById('about').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Add smooth scrolling to all navigation links (for future implementation)
+    document.addEventListener('DOMContentLoaded', function() {
+      // This will be useful when navigation is added later
+      const links = document.querySelectorAll('a[href^="#"]');
+      
+      links.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          
+          const targetId = this.getAttribute('href').substring(1);
+          const targetElement = document.getElementById(targetId);
+          
+          if (targetElement) {
+            targetElement.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
